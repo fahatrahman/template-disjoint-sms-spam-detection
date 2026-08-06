@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+*.env
+
+# --- OS cruft ---
+.DS_Store
+Thumbs.db
+
+# --- Licensed / raw data — DO NOT COMMIT ---
+# BangalaBarta is CC BY-NC-SA 4.0 (non-commercial, share-alike): redistributing the raw
+# file is not permitted. Keep only a download script / DOI pointer in data/README.md.
+data/raw/*Bangla*
+data/raw/*bangla*
+
+# --- Large intermediate artifacts ---
+# Regenerate these by re-running the notebooks rather than committing them; keep the repo
+# small and let the fold-assignment / template-group CSVs (small, in artifacts/) be the
+# source of truth instead.
+*.parquet
+checkpoint_phase*.zip
+
+# --- Kaggle ---
+.kaggle/
+
+# --- LaTeX build artifacts (once the ACM report is ported in Phase 7) ---
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls

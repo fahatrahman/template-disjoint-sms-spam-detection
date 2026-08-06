@@ -1,0 +1,15 @@
+# Pinned to the officially recorded Phase 1 Kaggle environment-check cell.
+# Python 3.12.13 (not pip-installable — match separately, e.g. via pyenv or Kaggle's base image)
+#
+# OPEN ITEM: the Phase 5/6 "fresh rebuild" chain may have run under slightly different
+# versions (documented as a known source of small decimal-place drift in disjoint-condition
+# scores). Re-run `pip freeze` in that session and reconcile before treating this file as
+# final for the submission package.
+
+pandas==2.3.3
+numpy==2.0.2
+scipy==1.16.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+
+# scikit-learn >= 1.1 required for StratifiedGroupKFold — 1.6.1 satisfies this.
