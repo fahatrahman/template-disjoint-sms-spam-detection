@@ -50,21 +50,29 @@ can no longer leak across the split.
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── notebooks/          # Kaggle notebook(s), exported as .ipynb — pull from Kaggle before pushing
-├── src/                # Standalone scripts, if any pipeline steps are factored out of the notebook
+├── notebooks/
+├── src/
 ├── data/
-│   ├── README.md        # Download instructions — raw data is NOT committed here (see Datasets below)
-│   └── raw/              # .gitignored — populate locally by downloading the source files
-├── artifacts/           # template_group_id tables, fold assignment tables (small CSVs only)
-├── results/              # *_baseline_results.csv, ablation_results.csv, phase5_*.csv
-├── figures/               # fig1_random_vs_disjoint.png ... fig6_family_sizes.png
+│   ├── README.md
+│   └── raw/
+├── artifacts/
+├── results/
+├── figures/
 ├── docs/
 │   └── Literature_Review.docx
-└── report/                # ACM acmart LaTeX source once ported from the Word draft (Phase 7)
+└── report/
     ├── main.tex
     ├── references.bib
     └── figures/
 ```
+
+- **`notebooks/`** — Kaggle notebook(s), exported as `.ipynb`
+- **`src/`** — standalone scripts, if any pipeline steps get factored out of the notebook
+- **`data/`** — `README.md` has download instructions; raw data is **not** committed here (see Datasets below); `raw/` is gitignored
+- **`artifacts/`** — `template_group_id` tables, fold-assignment tables
+- **`results/`** — `*_baseline_results.csv`, `ablation_results.csv`, `phase5_*.csv`
+- **`figures/`** — `fig1_random_vs_disjoint.png` … `fig6_family_sizes.png`
+- **`report/`** — ACM `acmart` LaTeX source, once ported from the Word draft (Phase 7)
 
 ## Datasets
 
