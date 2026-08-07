@@ -1,0 +1,9 @@
+dataset,config,boot_drop_pts,ci_lo,ci_hi,excludes_zero
+english,word+logreg,0.8894,0.376,1.4631,True
+english,word+svm,0.3612,-0.1158,0.9114,False
+english,char+logreg,0.8748,0.4198,1.3881,True
+english,char+svm,0.6438,0.2346,1.1217,True
+bangla,word+logreg,5.8767,4.2537,7.7366,True
+bangla,word+svm,5.998,4.2187,7.9751,True
+bangla,char+logreg,2.7718,1.5542,4.265,True
+bangla,char+svm,2.665,1.4632,4.1259,True

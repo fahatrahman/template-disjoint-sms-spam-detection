@@ -1,0 +1,9 @@
+dataset,feat,model,cond,macro_f1,smish_recall,normal_fpr,f1_normal,f1_promo,f1_smish
+bangla,char,logreg,disjoint,0.963,0.9745,0.0281,0.9696,0.9646,0.9548
+bangla,char,logreg,random,0.9903,0.9881,0.0087,0.9903,0.9929,0.9876
+bangla,char,svm,disjoint,0.9692,0.9799,0.0231,0.9805,0.9695,0.9576
+bangla,char,svm,random,0.9957,0.9946,0.0022,0.9957,0.9962,0.9951
+bangla,word,logreg,disjoint,0.9136,0.936,0.1036,0.8968,0.9391,0.9049
+bangla,word,logreg,random,0.9722,0.9783,0.0411,0.9652,0.9831,0.9684
+bangla,word,svm,disjoint,0.9274,0.9495,0.0848,0.9115,0.9485,0.9221
+bangla,word,svm,random,0.987,0.9903,0.0195,0.9832,0.9924,0.9854

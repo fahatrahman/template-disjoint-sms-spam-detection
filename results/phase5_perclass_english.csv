@@ -1,0 +1,9 @@
+dataset,feat,model,cond,macro_f1,spam_recall,ham_fpr,f1_ham,f1_spam
+english,char,logreg,disjoint,0.9706,0.9369,0.0058,0.9923,0.9489
+english,char,logreg,random,0.9793,0.9558,0.0041,0.9945,0.9641
+english,char,svm,disjoint,0.9753,0.9317,0.0023,0.9936,0.9571
+english,char,svm,random,0.9819,0.9505,0.0019,0.9952,0.9686
+english,word,logreg,disjoint,0.9569,0.9299,0.0122,0.9885,0.9253
+english,word,logreg,random,0.9661,0.9451,0.0097,0.9909,0.9413
+english,word,svm,disjoint,0.9695,0.9258,0.0046,0.9921,0.9469
+english,word,svm,random,0.9733,0.9358,0.0041,0.993,0.9536

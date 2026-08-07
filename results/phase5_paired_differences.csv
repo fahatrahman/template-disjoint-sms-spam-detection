@@ -1,0 +1,9 @@
+dataset,config,drop_pts,se_pts,p_signflip,all_folds_positive
+english,char+logreg,0.8728,0.6207,0.1875,False
+english,char+svm,0.6577,0.5143,0.375,False
+english,word+logreg,0.9201,0.5594,0.1875,False
+english,word+svm,0.3788,0.5988,0.6875,False
+bangla,char+logreg,2.7271,0.4762,0.0625,True
+bangla,char+svm,2.6472,0.4417,0.0625,True
+bangla,word+logreg,5.8603,1.1003,0.0625,True
+bangla,word+svm,5.9626,1.1719,0.0625,True
