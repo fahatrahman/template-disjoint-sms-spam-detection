@@ -1,0 +1,27 @@
+{
+  "created_from": {
+    "enron_checkpoint": {
+      "file": "checkpoint_06_enron.zip",
+      "sha256": "207a970d406b64f08b45338b487694c50545c844ee379728671a776c5a1c24b5"
+    },
+    "banglabert_checkpoint": {
+      "file": "checkpoint_07_banglabert.zip",
+      "sha256": "7f6aecedccd9ab37fc3ef8b6ab4bb0b9b6b4e9a1ae756955f7f3bf5bbdcec39b"
+    },
+    "mbert_checkpoint": {
+      "file": "checkpoint_08_mbert.zip",
+      "sha256": "393e1a4c3d50c5069283f2363831d993f304991587ad1986264fa2272ccd6571"
+    },
+    "human_validation_workbook": {
+      "file": "human_validation_results.xlsx",
+      "sha256": "7834487fbefef6b2131d3450223c61341c0eb1737cad487b1bd5254da1d28c72"
+    }
+  },
+  "primary_threshold": 0.85,
+  "notes": [
+    "SMS primary results are the verified ten-seed report-ready outputs from the prior paper build.",
+    "Enron Wilcoxon tests use ten seed-level five-fold means and Holm adjustment over four Enron configurations.",
+    "Transformer results are descriptive three-seed evidence and have no inferential p-value.",
+    "Human agreement uses independent pre-consensus labels; error rates use final adjudicated labels."
+  ]
+}

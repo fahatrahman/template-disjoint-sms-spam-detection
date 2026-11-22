@@ -1,0 +1,4 @@
+corpus,rows,classes,exact_duplicate_rate,template_families_085,random_exposure,exposure_scope
+English SMS,5574,"2 (4,827/747)",0.0722999641191245,4983,0.1499820595622533,seed 42
+Bangla SMS,2772,3 (924 each),0.5642135642135642,998,0.8196248196248196,seed 42
+Enron email,33716,"2 (16,545/17,171)",0.1060920631154348,23986,0.3873827372316513,seed 42 mean over folds

@@ -31,6 +31,7 @@ data/raw/*bangla*
 # source of truth instead.
 *.parquet
 checkpoint_phase*.zip
+checkpoints/*.zip
 
 # --- Kaggle ---
 .kaggle/

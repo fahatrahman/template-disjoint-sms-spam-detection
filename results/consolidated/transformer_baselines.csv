@@ -1,0 +1,3 @@
+dataset,model,feature,n_split_seeds,random_macro_f1,disjoint_macro_f1,gap_points,gap_sd_points,random_above_disjoint_seeds,inference_scope
+ban,BanglaBERT,subword,3,0.9950712967776211,0.9775587010691353,1.7512595708485736,0.12912965168604393,3,descriptive; three seed pairs
+ban,mBERT,subword,3,0.9889401824659814,0.9665346471297572,2.2405535336224065,0.18820914116813817,3,descriptive; three seed pairs

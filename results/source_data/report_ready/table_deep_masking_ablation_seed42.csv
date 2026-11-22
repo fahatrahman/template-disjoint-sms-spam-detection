@@ -1,0 +1,17 @@
+dataset,model,feature,condition,raw_macro_f1,raw_fold_results,masked_macro_f1,masked_fold_results,masked_minus_raw_points,scope
+ban,bilstm,char,disjoint,0.9527013434338117,5,0.9289464047531052,5,-2.375493868070655,canonical split seed 42; five folds
+ban,bilstm,char,random,0.9866612370821052,5,0.9844911316552178,5,-0.21701054268873365,canonical split seed 42; five folds
+ban,bilstm,word,disjoint,0.884191824956987,5,0.9031286657645767,5,1.8936840807589728,canonical split seed 42; five folds
+ban,bilstm,word,random,0.9751236689379528,5,0.9770127617277605,5,0.18890927898077559,canonical split seed 42; five folds
+ban,textcnn,char,disjoint,0.9664947471513496,5,0.9540768123593395,5,-1.2417934792010143,canonical split seed 42; five folds
+ban,textcnn,char,random,0.9935083511572206,5,0.9877374937582528,5,-0.5770857398967766,canonical split seed 42; five folds
+ban,textcnn,word,disjoint,0.8898932083103421,5,0.9101409445203277,5,2.0247736209985545,canonical split seed 42; five folds
+ban,textcnn,word,random,0.979801177007061,5,0.9801701871317607,5,0.036901012469969796,canonical split seed 42; five folds
+eng,bilstm,char,disjoint,0.9663474388249295,5,0.9586014878443138,5,-0.7745950980615701,canonical split seed 42; five folds
+eng,bilstm,char,random,0.9684658483440038,5,0.9650708653351752,5,-0.3394983008828678,canonical split seed 42; five folds
+eng,bilstm,word,disjoint,0.9079236630541025,5,0.9499709527941663,5,4.204728974006377,canonical split seed 42; five folds
+eng,bilstm,word,random,0.939127196573315,5,0.9544174146270903,5,1.5290218053775284,canonical split seed 42; five folds
+eng,textcnn,char,disjoint,0.9724872488578254,5,0.9672687984407821,5,-0.5218450417043385,canonical split seed 42; five folds
+eng,textcnn,char,random,0.9781695680043866,5,0.9701647668395559,5,-0.800480116483071,canonical split seed 42; five folds
+eng,textcnn,word,disjoint,0.9049411281357628,5,0.9469648069525501,5,4.202367881678737,canonical split seed 42; five folds
+eng,textcnn,word,random,0.9400888083657094,5,0.9581783462776985,5,1.8089537911989084,canonical split seed 42; five folds

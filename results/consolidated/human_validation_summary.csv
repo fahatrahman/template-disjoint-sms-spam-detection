@@ -1,0 +1,3 @@
+corpus,pairs,raw_agreement,cohen_kappa,disagreements,final_same,final_different,final_unsure,false_merge_rate,missed_merge_rate
+SMS (English + Bangla),200,0.93,0.16217833632555317,14,194,5,1,0,0.9333333333333333
+Enron email,200,0.99,0.8947922146238821,2,189,11,0,0.0136986301369863,0.9212598425196851

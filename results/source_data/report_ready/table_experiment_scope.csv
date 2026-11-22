@@ -1,0 +1,5 @@
+analysis,models,split_seeds,model_seeds,folds,interpretation
+primary comparison,all four models,42-51 (10 seeds),42,5,partition robustness; matched main comparison
+deep initialization stability,BiLSTM and TextCNN,42,"42, 43, 44",5,starting-weight robustness on a fixed partition
+threshold sensitivity,Logistic Regression and SVM,42-51 (10 seeds),42,5,classical-only supporting analysis
+deep masking ablation,BiLSTM and TextCNN,42,42,5,canonical-partition exploratory analysis

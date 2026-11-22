@@ -1,207 +1,92 @@
-# Template-Disjoint Evaluation of Lightweight English and Bangla SMS Spam Detection Using Word- and Character-Level Features
+# Audited Template-Family-Disjoint Spam Evaluation
 
-**Course:** CSE477 Term Project · East West University
-**Submitted to:** Ahmed Abdal Shafi Rasel, Senior Lecturer, Dept. of Computer Science & Engineering
-**Status:** Final-paper reproducibility package in preparation
+This repository contains the reproducibility materials for our final paper on random and inferred-template-family-disjoint evaluation of English SMS, Bangla SMS, and Enron email spam detection.
 
-> **Final paper notebooks:** The eight verified executed notebooks are organized in
-> [`notebooks/`](notebooks/README.md). The former Phase 1–6 notebooks are retained only
-> under `notebooks/legacy/` and do not produce the final paper's complete results.
+## Authors
 
-## Team
+- Fahat Rahman Rafi
+- Ayubur Rahman Tasdid
+- Niger Sultana
+- Zarif Syndeed Sikder
 
-| Name | ID |
-|---|---|
-| Fahat Rahman Rafi | 2022-3-60-213 |
-| Ayubur Rahman Tasdid | 2022-3-60-324 |
-| Niger Sultana | 2022-3-60-227 |
-| Zarif Syndeed Sikder | 2022-3-60-205 |
+Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh.
 
-> Individual contribution percentages are submitted via a separate Google Sheet, per the
-> instructor's submission guidelines, and are intentionally **not** listed in this repository
-> or in the final report.
+## Study design
 
-## TL;DR
+The pipeline builds label-blind template families from normalized equality, identifier-masked equality, and near-duplicate similarity. It compares ordinary stratified random five-fold validation with matched family-disjoint folds in which an inferred family cannot appear in both training and testing.
 
-Spammers reuse the same message template across many recipients, changing only a phone
-number or link. Ordinary random train/test splitting lets near-identical copies of a
-template land on both sides of the split, so a spam filter can partly just *recognize* a
-message it has already memorized rather than *learn* what makes it spam — which inflates
-reported accuracy.
+The reported evidence includes:
 
-We build lightweight classifiers (Naive Bayes / Logistic Regression / Linear SVM, word- and
-character-level TF-IDF) for English (UCI SMS Spam Collection) and Bangla (BangalaBarta), then
-compare **ordinary random-split evaluation** against **template-disjoint evaluation** (entire
-message families kept wholly in training or wholly in testing) to measure how much the
-inflation actually is, in both languages.
+- 1,600 core English/Bangla SMS fits across eight model/input configurations, two split conditions, ten partition seeds, and five folds;
+- threshold, masking, and neural-initialization checks;
+- 1,600 Enron email fits across four classical configurations and four family thresholds;
+- 30 BanglaBERT fits and 30 multilingual BERT fits across three seeds, two split conditions, and five folds; and
+- two independently reviewed 200-pair human audits, followed by consensus resolution.
 
-**Headline finding:** the random-split leakage effect is real in both languages but roughly
-8× larger in Bangla — consistent with BangalaBarta's verified 56.4% exact-duplicate rate vs.
-English's 7.2%. Character-level features degrade less than word-level features once templates
-can no longer leak across the split.
+The transformer results are descriptive because three seed pairs do not support a reliable significance test.
 
-## Research Questions
+## Repository structure
 
-- **RQ1** — How much does ordinary random-split evaluation overestimate performance compared to template-disjoint evaluation?
-- **RQ2** — Are character-level features more robust than word-level features once templates can't leak across the split?
-- **RQ3** — Does the effect look the same in English and Bangla, or does it differ by language/dataset?
-- **RQ4** — How much of the Bangla classification performance depends on structural shortcuts (URLs, phone numbers) rather than genuine language content?
-
-## Repository Structure
-
-```
-.
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── notebooks/
-├── src/
-├── data/
-│   ├── README.md
-│   └── raw/
-├── artifacts/
-├── results/
-├── figures/
-├── docs/
-│   └── Literature_Review.docx
-└── report/
-    ├── main.tex
-    ├── references.bib
-    └── figures/
+```text
+notebooks/                 final executed Kaggle notebooks and execution guide
+notebooks/legacy/          earlier Phase01-Phase06 workflow retained for history
+human_audit/               independent labels, reviewed forms, consensus, and audit summary
+results/source_data/       verified SMS audit and report-ready pipeline exports
+results/consolidated/      final paper-facing result tables and evidence manifest
+scripts/                   portable result-consolidation and figure-generation code
+figures/paper/             final paper figures generated from verified results
+CHECKPOINTS.md              checkpoint download location and SHA-256 hashes
 ```
 
-- **`notebooks/`** — Kaggle notebook(s), exported as `.ipynb`
-- **`src/`** — standalone scripts, if any pipeline steps get factored out of the notebook
-- **`data/`** — `README.md` has download instructions; raw data is **not** committed here (see Datasets below); `raw/` is gitignored
-- **`artifacts/`** — `template_group_id` tables, fold-assignment tables
-- **`results/`** — `*_baseline_results.csv`, `ablation_results.csv`, `phase5_*.csv`
-- **`figures/`** — `fig1_random_vs_disjoint.png` … `fig6_family_sizes.png`
-- **`report/`** — ACM `acmart` LaTeX source, once ported from the Word draft (Phase 7)
+## Final notebook sequence
 
-## Datasets
+The detailed notebook map is in [`notebooks/README.md`](notebooks/README.md).
 
-| | English — UCI SMS Spam Collection | Bangla — BangalaBarta |
-|---|---|---|
-| Source | Almeida & Gómez Hidalgo (2011), UCI ML Repository | Shahriyar & Tanbhir (2025), Mendeley Data |
-| DOI | 10.24432/C5CC84 | 10.17632/jfkfbw3gzh (v2) |
-| License | CC BY 4.0 | **CC BY-NC-SA 4.0 (non-commercial, share-alike)** |
-| Rows | 5,574 (4,827 ham / 747 spam) | 2,772 (924 normal / 924 promo / 924 smish) |
-| Exact duplicates | 403 (7.2%) | **1,564 (56.4%)** — only 1,208 truly unique |
+```text
+01_Data_Audit_Templates_and_Splits
+    -> 02_Matched_Multiseed_Models
+        -> 03_Ablations_and_Threshold_Sensitivity
+        -> 02B_Deep_Initialization_Stability
+            -> 04R_Revised_Statistics_and_Report_Exports
 
-> **The raw BangalaBarta file is not redistributed in this repository**, in compliance with
-> its non-commercial/share-alike license. See `data/README.md` for the exact download link
-> and instructions. The English file's CC BY 4.0 license permits redistribution with
-> attribution; it may be included directly if convenient.
+01_Data_Audit_Templates_and_Splits -> 07_BanglaBERT_Three_Seed_Leakage_Aware
+01_Data_Audit_Templates_and_Splits -> 08_mBERT_Three_Seed_Leakage_Aware
+Enron source archives              -> 06_Enron_Leakage_Aware_Classical_Extension
+```
 
-## Environment & Reproducibility
+## Rebuilding the consolidated tables
 
-- Python 3.12.13, CPU only — this project's pipeline (pandas + scikit-learn on ~5.5k / ~2.7k
-  short text messages) has no GPU dependency and doesn't need one.
-- Fixed `RANDOM_SEED = 42` everywhere randomness appears (template clustering tie-breaks,
-  cross-validation folds, bootstrap resampling).
-- Exact library versions are pinned in `requirements.txt`, taken from the official Phase 1
-  environment-check cell. **Open item:** the Phase 5/6 "fresh rebuild" chain (see Progress Log
-  in the project's internal notes) may have run under slightly different library versions —
-  re-run `pip freeze` in that session and reconcile before treating this file as final; a
-  handful of the reported decimal-place figures below are known to drift slightly (not
-  qualitatively) with `scikit-learn` point-release changes.
-- `scikit-learn >= 1.1` is required for `StratifiedGroupKFold`.
+1. Download the checkpoint ZIP files and verify their hashes using [`CHECKPOINTS.md`](CHECKPOINTS.md).
+2. Install the consolidation dependencies:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## How to Reproduce
+3. Run:
 
-The pipeline is a sequence of rerunnable phases, each reading its inputs from disk and
-writing its outputs to disk — no single monolithic notebook run is required to trust a
-later phase's numbers, as long as earlier artifacts exist.
+```bash
+python scripts/consolidate_paper_results.py --checkpoint-dir /path/to/checkpoints
+```
 
-1. **Data audit** — load both datasets, assert row/label counts against the documented
-   figures, compute exact-duplicate rates. *(Silent row loss throws no error — always check
-   `df.shape` after loading.)*
-2. **English pipeline** — build masking regexes (URLs/phones/numbers/amounts →
-   placeholders) → three-level template grouping (exact / canonical / near-duplicate via
-   char n-gram TF-IDF cosine similarity, threshold frozen at 0.85) → generate
-   `StratifiedKFold` (random) and `StratifiedGroupKFold` (template-disjoint) fold
-   assignments once, save them → train Naive Bayes / Logistic Regression / Linear SVM on
-   word-TF-IDF and char-TF-IDF features → save per-fold, per-class metrics.
-3. **Bangla pipeline** — identical frozen methodology applied unchanged, with only
-   low-level preprocessing differences documented (Bangla digits, BD phone formats, Taka
-   currency masking).
-4. **Structural-shortcut ablations** — re-run on identifier-masked text; a
-   structure-only baseline (has-URL / has-phone / has-amount / digit-count / length, no
-   text at all) to quantify how much performance is non-linguistic.
-5. **Statistical analysis** — paired fold differences with an exact sign-flip permutation
-   test, and cluster-level bootstrap confidence intervals (resampling whole template
-   families, not individual rows, since within-template rows are correlated).
-6. **Figures & report** — six summary figures plus the final report.
+The script rebuilds `results/consolidated/` and the generated figures in `figures/paper/`.
 
-Every step asserts **zero train/test template overlap** in the disjoint condition before
-trusting any downstream number — this is checked in code, not assumed.
+## Reported result scope
 
-## Key Results
+- All 16 English/Bangla SMS comparisons have positive random-minus-disjoint macro-F1 gaps; 15 remain significant after Holm correction.
+- The rounded gaps range from 0.30 to 2.63 percentage points in English and 2.48 to 10.50 points in Bangla.
+- All four Enron configurations have positive ten-seed gaps of 0.15 to 0.25 points.
+- BanglaBERT and mBERT have descriptive three-seed gaps of 1.75 and 2.24 points.
+- The human audits report independent agreement before consensus and error rates after consensus. Because the samples target difficult boundaries, their error rates are not corpus-wide prevalence estimates.
 
-Cluster-bootstrap 95% CI of the random-minus-disjoint macro-F1 drop (percentage points;
-2,000 resamples, seed 42):
+These values are stored in `results/consolidated/` and traced to the checkpoint hashes in `results/consolidated/evidence_manifest.json`.
 
-| Config | English drop (95% CI) | Bangla drop (95% CI) |
-|---|---|---|
-| Word TF-IDF + LogReg | 0.89 pt [0.38, 1.46] | 5.88 pt [4.25, 7.74] |
-| Word TF-IDF + Linear SVM | 0.36 pt [−0.12, 0.91] *(not significant)* | 6.00 pt [4.22, 7.98] |
-| Char TF-IDF + LogReg | 0.87 pt [0.42, 1.39] | 2.77 pt [1.55, 4.27] |
-| Char TF-IDF + Linear SVM | 0.64 pt [0.23, 1.12] | 2.67 pt [1.46, 4.13] |
+## Data availability
 
-- **RQ1:** 7 of 8 configurations' confidence intervals exclude zero — the leakage effect is
-  detectable even in English, where the small sample (5 folds) makes an exact permutation
-  test alone underpowered.
-- **RQ2:** character features are decisively more robust in Bangla (≈2.5–2.8 pt drop vs.
-  word features' ≈5.9–6.0 pt drop).
-- **RQ3:** the same qualitative pattern holds in both languages; magnitude tracks
-  duplication rate (~8× larger drop, ~8× the duplication).
-- **RQ4:** a structure-only baseline (no message text) reaches ~0.84 macro F1 on the
-  3-class Bangla task, against a 0.33 chance baseline — a substantial share of apparent
-  performance is recoverable from non-linguistic fields alone.
-- Recall falls and false-positive rate rises under the disjoint split in **8 of 8**
-  configurations across both languages — the "memorization crutch" pattern predicted by
-  the leakage hypothesis.
+Raw datasets are not committed to this repository. Obtain them from the original sources cited in the paper:
 
-Full per-class metrics, threshold-sensitivity analysis, and all figures are in
-`results/` and `figures/`.
+- UCI SMS Spam Collection: https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+- BanglaBarta: https://doi.org/10.17632/jfkfbw3gzh.2
+- Enron-Spam: https://www2.aueb.gr/users/ion/data/enron-spam/
 
-## Limitations
-
-- Neither dataset has timestamps or sender IDs, so template families are estimated, not
-  confirmed campaigns.
-- English (binary) and Bangla (three-class) are different tasks — results are compared as
-  *methodological patterns*, never as directly comparable raw scores, and never used to
-  claim one language is "harder."
-- BangalaBarta has no per-record provenance; its effective unique sample size is ~1,208
-  messages, not the full 2,772 rows.
-- Prior published benchmarks on these datasets are cited as context only, never as direct
-  score comparisons (different protocols, splits, and dataset versions).
-
-## References
-
-Core methodological anchor: Elangovan, A., He, J., & Verspoor, K. (2021). *Memorization vs.
-Generalization: Quantifying Data Leakage in NLP Performance Evaluation.* EACL 2021,
-pp. 1325–1335. https://doi.org/10.18653/v1/2021.eacl-main.113
-
-Dataset sources:
-- Almeida, T. A., Hidalgo, J. M. G., & Yamakami, A. (2011). *Contributions to the study of
-  SMS spam filtering: New collection and results.* DocEng '11. https://doi.org/10.1145/2034691.2034742
-- Shahriyar, M. F., & Tanbhir, G. (2025). *BangalaBarta: A spam/smishing SMS dataset
-  Bangla* (v2) [Data set]. Mendeley Data. https://doi.org/10.17632/jfkfbw3gzh.2
-
-Full reference list with BibTeX entries: `report/references.bib` (once ported — see
-`docs/Literature_Review.docx` for the working 17-paper pool in the meantime).
-
-## License
-
-Project code in this repository is intended to be released under the MIT License (add a
-`LICENSE` file once the team confirms). **This does not extend to the datasets** — see
-Datasets above. The BangalaBarta license (CC BY-NC-SA 4.0) in particular restricts
-non-commercial, share-alike redistribution of the raw data file itself, independent of the
-code's own license.
+The human-audit files contain masked message pairs needed to document the reported agreement and consensus calculations. See [`human_audit/README.md`](human_audit/README.md) for their scope.
