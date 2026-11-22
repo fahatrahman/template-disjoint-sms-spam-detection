@@ -2,7 +2,11 @@
 
 **Course:** CSE477 Term Project · East West University
 **Submitted to:** Ahmed Abdal Shafi Rasel, Senior Lecturer, Dept. of Computer Science & Engineering
-**Status:** Research complete (Phases 1–6) · Submission packaging in progress (Phase 7)
+**Status:** Final-paper reproducibility package in preparation
+
+> **Final paper notebooks:** The eight verified executed notebooks are organized in
+> [`notebooks/`](notebooks/README.md). The former Phase 1–6 notebooks are retained only
+> under `notebooks/legacy/` and do not produce the final paper's complete results.
 
 ## Team
 
